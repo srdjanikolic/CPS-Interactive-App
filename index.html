@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concepts of Probability &amp; Statistics — Interactive Scrubber App (Ch 0–8)</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for crisp mathematical formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ====================================================================
+         TOP NAVIGATION BAR & CHAPTER SWITCHER
+         ==================================================================== -->
+    <header class="top-nav">
+      <div class="brand">
+        <div class="brand-logo">Ω</div>
+        <div class="brand-text">
+          <h1>Concepts of Probability &amp; Statistics</h1>
+          <span>Interactive Visual Course Scrubber • Hasselt 2026–2027</span>
+        </div>
+      </div>
+
+      <!-- Strictly Separated Chapter Tabs -->
+      <nav class="chapter-tabs" id="chapter-tabs" aria-label="Chapter Switcher"></nav>
+
+      <div class="nav-controls-right">
+        <a class="pill-stat" id="chapter-pdf-link" href="SlidesCourse2026-2027Chapter0.pdf" target="_blank" rel="noopener">
+          📄 Open <strong>Ch 0 PDF</strong>
+        </a>
+        <div class="pill-stat">Slides <strong>1–424 / 463</strong></div>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         MAIN WORKSPACE: CHAPTER MOMENT SIDEBAR + INTERACTIVE STAGE
+         ==================================================================== -->
+    <div class="main-workspace">
+      <!-- Left Sidebar: Chapter Moments Outline -->
+      <aside class="moment-sidebar">
+        <div class="sidebar-header">
+          <div class="ch-kicker" id="sidebar-kicker">Ch 0 • 6 Key Moments</div>
+          <h2 id="sidebar-title">Introduction to Probability &amp; Statistics</h2>
+        </div>
+        <div class="moment-list" id="moment-list"></div>
+      </aside>
+
+      <!-- Stage Container: Slide Theory (Left) + Interactive Animated Lab (Right) -->
+      <main class="stage-container">
+        <!-- Left Theory & Formula Pane -->
+        <section class="theory-pane">
+          <div class="slide-meta-bar">
+            <span class="slide-ref-badge" id="slide-ref-badge">Slides 1–3 / 462</span>
+            <span class="section-tag" id="section-tag">Overview</span>
+          </div>
+
+          <h2 class="theory-title" id="theory-title">Why Probability &amp; Statistics?</h2>
+          <p class="theory-lead" id="theory-lead"></p>
+
+          <div class="formula-box">
+            <span class="formula-label" id="formula-label">Core Formula</span>
+            <div id="formula-content"></div>
+          </div>
+
+          <div class="example-callout">
+            <h4 id="example-title">Interactive Guide</h4>
+            <p id="example-text"></p>
+          </div>
+
+          <!-- Problem Setup & Key Conclusions under the interactive guide -->
+          <div id="theory-insights-mount"></div>
+        </section>
+
+        <!-- Draggable splitter: resize theory pane so wide formulas fit -->
+        <div class="pane-splitter" id="pane-splitter" title="Drag to resize (double-click to reset)"></div>
+
+        <!-- Right Interactive Laboratory Pane -->
+        <section class="interactive-lab">
+          <div class="lab-header">
+            <div class="lab-title-group">
+              <div class="pulse-dot"></div>
+              <div>
+                <div class="lab-title" id="lab-title">Interactive Lab</div>
+                <div class="lab-subtitle" id="lab-subtitle">Live Simulation</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="lab-mount"></div>
+          <div id="live-calc-mount"></div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ====================================================================
+         BOTTOM TIMELINE SCRUBBER BAR
+         ==================================================================== -->
+    <footer class="scrubber-bar">
+      <div class="transport-btns">
+        <button class="btn-icon" id="btn-prev" title="Previous Moment (Left Arrow)">◀</button>
+        <button class="btn-icon play-btn" id="btn-play" title="Auto-Play / Pause Chapter Moments (Space)">▶</button>
+        <button class="btn-icon" id="btn-next" title="Next Moment (Right Arrow)">▶</button>
+      </div>
+
+      <div class="scrubber-track-wrapper">
+        <div class="scrubber-header">
+          <span class="scrubber-moment-label" id="scrubber-moment-label">0.1 — Use of Scientific Data</span>
+          <span class="scrubber-progress-text" id="scrubber-progress-text">Moment 1 of 6</span>
+        </div>
+        <div class="scrubber-nodes-track" id="scrubber-nodes">
+          <div class="scrubber-line-bg"></div>
+          <div class="scrubber-line-fill" id="scrubber-line-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="keyboard-hint">
+        <span>Scrub:</span>
+        <span class="kbd">←</span>
+        <span class="kbd">→</span>
+        <span class="kbd">Space</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Separated Chapter Modules -->
+  <script src="chapters/chapter0.js"></script>
+  <script src="chapters/chapter1.js"></script>
+  <script src="chapters/chapter2.js"></script>
+  <script src="chapters/chapter3.js"></script>
+  <script src="chapters/chapter4.js"></script>
+  <script src="chapters/chapter5.js"></script>
+  <script src="chapters/chapter6.js"></script>
+  <script src="chapters/chapter7.js"></script>
+  <script src="chapters/chapter8.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
